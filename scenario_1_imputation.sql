@@ -5,7 +5,8 @@ WITH
       *,
       FIRST_VALUE(CASE WHEN LOAD_CELL_LBF < 0 THEN MACHINE_SENSOR_TS_UTC ELSE NULL END IGNORE NULLS) OVER (
         PARTITION BY
-          MACHINE_UNIQUE_ID,
+          PLANT,
+          MACHINE_NUMBER,
           IGNITION_RUN_NUMBER
         ORDER BY
           MACHINE_SENSOR_TS_UTC
@@ -18,21 +19,24 @@ WITH
       *,
       LAST_VALUE(OI_RUN_NBR IGNORE NULLS) OVER (
         PARTITION BY
-          MACHINE_UNIQUE_ID,
+          PLANT,
+          MACHINE_NUMBER,
           IGNITION_RUN_NUMBER
         ORDER BY
           MACHINE_SENSOR_TS_UTC
       ) AS imputed_oi_run_nbr,
       LAST_VALUE(DATE_TIME_IN_UTC IGNORE NULLS) OVER (
         PARTITION BY
-          MACHINE_UNIQUE_ID,
+          PLANT,
+          MACHINE_NUMBER,
           IGNITION_RUN_NUMBER
         ORDER BY
           MACHINE_SENSOR_TS_UTC
       ) AS imputed_date_time_in_utc,
       LAST_VALUE(DATE_TIME_OUT_UTC IGNORE NULLS) OVER (
         PARTITION BY
-          MACHINE_UNIQUE_ID,
+          PLANT,
+          MACHINE_NUMBER,
           IGNITION_RUN_NUMBER
         ORDER BY
           MACHINE_SENSOR_TS_UTC
@@ -86,5 +90,6 @@ SELECT
 FROM
   ImputeValues
 ORDER BY
-  MACHINE_UNIQUE_ID,
+  PLANT,
+  MACHINE_NUMBER,
   MACHINE_SENSOR_TS_UTC;

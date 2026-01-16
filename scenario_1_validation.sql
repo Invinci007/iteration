@@ -22,7 +22,8 @@ WITH
   ),
   Validation AS (
     SELECT
-      o.MACHINE_UNIQUE_ID,
+      o.PLANT,
+      o.MACHINE_NUMBER,
       o.MACHINE_SENSOR_TS_UTC,
       o.OI_RUN_NBR AS original_oi_run_nbr,
       t.OI_RUN_NBR AS transformed_oi_run_nbr,
@@ -30,7 +31,8 @@ WITH
     FROM
       OriginalData o
       JOIN TransformedData t
-      ON o.MACHINE_UNIQUE_ID = t.MACHINE_UNIQUE_ID
+      ON o.PLANT = t.PLANT
+      AND o.MACHINE_NUMBER = t.MACHINE_NUMBER
       AND o.MACHINE_SENSOR_TS_UTC = t.MACHINE_SENSOR_TS_UTC
   )
 SELECT
